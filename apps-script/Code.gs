@@ -82,20 +82,21 @@ function getUserRows(sheet, col) {
 }
 
 function appendOrUpdateRow(sheet, col, dateKey, rowStr) {
-  var lastRow = sheet.getLastRow();
-  // Check if this dateKey already exists for this user → update in place
-  if (lastRow >= 2) {
-    var values = sheet.getRange(2, col, lastRow - 1, 1).getValues();
-    for (var i = 0; i < values.length; i++) {
-      if (String(values[i][0]).startsWith(dateKey)) {
+  // Find the last used row in THIS column only (not the whole sheet)
+  var colValues = sheet.getRange(2, col, sheet.getMaxRows() - 1, 1).getValues();
+  var lastUsedRow = 1; // row 1 is the header
+  for (var i = 0; i < colValues.length; i++) {
+    if (colValues[i][0] !== '') {
+      // Check if this row already has today's entry → update in place
+      if (String(colValues[i][0]).startsWith(dateKey)) {
         sheet.getRange(i + 2, col).setValue(rowStr);
         return;
       }
+      lastUsedRow = i + 2;
     }
   }
-  // Append to next empty row in this column
-  var nextRow = lastRow + 1;
-  sheet.getRange(nextRow, col).setValue(rowStr);
+  // Write to the next empty row in this column
+  sheet.getRange(lastUsedRow + 1, col).setValue(rowStr);
 }
 
 function getAllPlayers(sheet) {
