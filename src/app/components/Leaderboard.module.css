@@ -1,0 +1,94 @@
+.wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+}
+
+.table thead tr {
+  border-bottom: var(--border-accent);
+}
+
+.table th {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.6rem 1rem;
+  text-align: left;
+}
+
+.table th:first-child { width: 3rem; text-align: center; }
+.table th:last-child  { width: 4rem; text-align: right; }
+.table th:nth-child(3) { text-align: right; }
+
+.table tbody tr {
+  border-bottom: 1px solid rgba(68, 248, 251, 0.08);
+  transition: background 0.15s;
+}
+
+.table tbody tr:hover {
+  background: rgba(68, 248, 251, 0.05);
+}
+
+.myRow {
+  background: rgba(68, 248, 251, 0.07) !important;
+}
+
+.rank {
+  text-align: center;
+  font-size: 1.15rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.rankNum {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.name {
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.youBadge {
+  background: rgba(68, 248, 251, 0.15);
+  border: 1px solid var(--accent-primary);
+  border-radius: 4px;
+  color: var(--accent-primary);
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+}
+
+.total {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent-premium);
+  text-align: right;
+  padding: 0.75rem 1rem;
+}
+
+.days {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-align: right;
+  padding: 0.75rem 1rem;
+}
+
+.empty {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 0.95rem;
+}
