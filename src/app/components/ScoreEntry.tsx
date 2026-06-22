@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { parseMaptapMessage } from '@/lib/scoreParser';
-import { getTodayKeyET } from '@/lib/timeUtils';
+import { getTodayKey } from '@/lib/timeUtils';
 import { submitScore, checkTodayEntry } from '@/lib/sheets';
 import type { DayEntry } from '@/lib/storage';
 import styles from './ScoreEntry.module.css';
@@ -23,7 +23,7 @@ export default function ScoreEntry({ username, onEntryAdded }: Props) {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  const todayKey = getTodayKeyET();
+  const todayKey = getTodayKey();
 
   useEffect(() => {
     checkTodayEntry(username, todayKey).then(entry => {

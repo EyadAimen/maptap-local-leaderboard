@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { fetchTodayPlayers } from '@/lib/sheets';
-import { getTodayKeyET } from '@/lib/timeUtils';
+import { getTodayKey } from '@/lib/timeUtils';
 import type { PlayerRow } from '@/lib/sheets';
 import styles from './TodayLeaderboard.module.css';
 
@@ -16,7 +16,7 @@ export default function TodayLeaderboard({ currentUsername }: Props) {
   const [players, setPlayers] = useState<PlayerRow[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const todayKey = getTodayKeyET();
+  const todayKey = getTodayKey();
 
   useEffect(() => {
     fetchTodayPlayers(todayKey).then(data => {
