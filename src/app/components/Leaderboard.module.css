@@ -25,7 +25,8 @@
 
 .table th:first-child { width: 3rem; text-align: center; }
 .table th:last-child  { width: 4rem; text-align: right; }
-.table th:nth-child(3) { text-align: right; }
+.table th:nth-child(3),
+.table th:nth-child(4) { text-align: right; }
 
 .table tbody tr {
   border-bottom: 1px solid rgba(68, 248, 251, 0.08);
@@ -78,12 +79,86 @@
   padding: 0.75rem 1rem;
 }
 
+.avg {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: right;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
 .days {
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.9rem;
   text-align: right;
   padding: 0.75rem 1rem;
+}
+
+/* Responsive: tighten spacing on narrow screens so all 5 columns fit.
+   Mobile is the primary target — never hide the Days column. */
+@media (max-width: 640px) {
+  .table th,
+  .table td {
+    padding: 0.55rem 0.4rem;
+  }
+  .table th {
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+  .table th:first-child { width: 2rem; }
+  .table th:last-child  { width: 2.5rem; }
+  .rank {
+    font-size: 1rem;
+    padding: 0.55rem 0.25rem;
+  }
+  .name {
+    padding: 0.55rem 0.4rem;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+  }
+  .total {
+    font-size: 0.95rem;
+  }
+  .avg {
+    font-size: 0.85rem;
+  }
+  .days {
+    font-size: 0.8rem;
+  }
+  .youBadge {
+    font-size: 0.6rem;
+    padding: 0.05rem 0.3rem;
+  }
+}
+
+/* Smallest phones (≤380px): squeeze further; long usernames get an ellipsis
+   rather than pushing the numeric columns off-screen. */
+@media (max-width: 380px) {
+  .table th,
+  .table td {
+    padding: 0.5rem 0.3rem;
+  }
+  .table th {
+    font-size: 0.6rem;
+  }
+  .name {
+    font-size: 0.82rem;
+    max-width: 7rem;
+    min-width: 0;      /* let the flex child actually shrink */
+    overflow: hidden;
+  }
+  .nameText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .total { font-size: 0.88rem; }
+  .avg   { font-size: 0.78rem; }
+  .days  { font-size: 0.75rem; }
 }
 
 .empty {

@@ -37,22 +37,29 @@ export default function Leaderboard({ players, currentUsername }: Props) {
             <th>#</th>
             <th>Player</th>
             <th>Total</th>
+            <th>Avg / Day</th>
             <th>Days</th>
           </tr>
         </thead>
         <tbody>
           {sorted.map((player, i) => {
             const isMe = player.username === currentUsername;
+            const daysPlayed = player.entries.length;
+            const avgPerDay =
+              daysPlayed > 0 ? player.totalScore / daysPlayed : 0;
             return (
               <tr key={player.username} className={isMe ? styles.myRow : ''}>
                 <td className={styles.rank}>
                   {MEDALS[i] ?? <span className={styles.rankNum}>{i + 1}</span>}
                 </td>
                 <td className={styles.name}>
-                  {player.username}
+                  <span className={styles.nameText}>{player.username}</span>
                   {isMe && <span className={styles.youBadge}>you</span>}
                 </td>
                 <td className={styles.total}>{player.totalScore}</td>
+                <td className={styles.avg}>
+                  {daysPlayed > 0 ? Math.round(avgPerDay).toLocaleString() : '—'}
+                </td>
                 <td className={styles.days}>{player.entries.length}</td>
               </tr>
             );
